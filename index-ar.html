@@ -232,7 +232,7 @@ body{background:var(--bg)}
 .ch h3{font-size:clamp(20px,2.6vw,26px);font-weight:800;margin-bottom:4px}
 .ch .cm{color:var(--red);font-weight:700;font-size:14px;margin-bottom:18px}
 .ch .ph{column-width:270px;column-gap:18px}
-.ph figure{margin:0 0 18px;break-inside:avoid;display:block;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;cursor:zoom-in;transition:transform .4s cubic-bezier(.22,1,.36,1),border-color .3s}
+.ph figure{margin:0 0 18px;line-height:0;break-inside:avoid;display:block;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;cursor:zoom-in;transition:transform .4s cubic-bezier(.22,1,.36,1),border-color .3s}
 .ph figure:hover{transform:translateY(-4px);border-color:rgba(229,56,59,.5)}
 
 .ph .im{overflow:hidden;background:#111}
@@ -414,10 +414,10 @@ ch:[
 {t:'موبيلاتي · مجموعة الصافي',m:'2020 – 2024',p:[['mobilaty-store','الفرع','واجهة موبيلاتي والفريق قدامها.'],['mobilaty-certificate','شهادة تقدير','باستلم شهادة تقدير في موبيلاتي.'],['mobilaty-stairs','جوه الفرع','على السلم جوه الفرع.'],['mobilaty-team','فريق موبيلاتي','سهرة مع الفريق.',1]]},
 {t:'رنين',m:'2025 – النهارده',p:[['raneen-opening','افتتاح رنين','قدام تجهيزات افتتاح رنين.'],['raneen-team','مع الفريق','لمّة الفريق في رنين.',1]]}]}};
 function renderAlb(l){const a=ALB[l];if(!$('albm'))return;$('e6').textContent=a.e;$('h6').textContent=a.h;$('albintro').textContent=a.intro;
- $('albm').innerHTML=a.ch.map(c=>'<div class="ch rv"><h3>'+c.t+'</h3><div class="cm"><bdi dir="ltr">'+c.m+'</bdi></div><div class="ph">'+c.p.map(p=>'<figure data-i="album/'+p[0]+'.jpg" data-c="'+p[2].replace(/"/g,'&quot;')+'"><div class="im"><img loading="lazy" src="album/'+p[0]+'.jpg" alt="'+p[1].replace(/"/g,'&quot;')+'"></div><figcaption><b>'+p[1]+'</b>'+p[2]+'</figcaption></figure>').join('')+'</div></div>').join('')}
+ $('albm').innerHTML=a.ch.map(c=>'<div class="ch rv"><h3>'+c.t+'</h3><div class="cm"><bdi dir="ltr">'+c.m+'</bdi></div><div class="ph">'+c.p.map(p=>'<figure data-i="album/'+p[0]+'.jpg" data-c="'+p[2].replace(/"/g,'&quot;')+'"><div class="im"><img loading="lazy" src="album/'+p[0]+'.jpg" alt="'+p[1].replace(/"/g,'&quot;')+'"></div></figure>').join('')+'</div></div>').join('')}
 (function(){const b=document.getElementById('lbx');if(!b)return;const im=document.getElementById('lbi'),tx=document.getElementById('lbt');
  const cl=()=>b.classList.remove('on');
- document.addEventListener('click',e=>{const f=e.target.closest&&e.target.closest('#albm figure');if(f){im.src=f.dataset.i;tx.textContent=f.dataset.c;b.classList.add('on');return}if(e.target===b||e.target.id==='lbc')cl()});
+ document.addEventListener('click',e=>{const f=e.target.closest&&e.target.closest('#albm figure');if(f){im.src=f.dataset.i;tx.textContent='';b.classList.add('on');return}if(e.target===b||e.target.id==='lbc')cl()});
  addEventListener('keydown',e=>{if(e.key==='Escape')cl()})})();
 
 const arDigits=s=>String(s).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
