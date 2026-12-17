@@ -264,6 +264,34 @@ body{background:var(--bg)}
 .lbx p{max-width:680px;text-align:center;color:#e8e8ea;font-size:15px;line-height:1.6}
 .lbx button{position:absolute;top:16px;inset-inline-end:18px;background:rgba(255,255,255,.12);color:#fff;border:0;width:42px;height:42px;border-radius:50%;font-size:22px;cursor:pointer}
 @media(max-width:600px){.ch .ph{column-width:150px;column-gap:12px}.ph figure{margin-bottom:12px}.ph figcaption{padding:10px 12px 12px;font-size:13px}}
+
+/* cv download button */
+.btn.cv{background:linear-gradient(135deg,#ffffff,#e9e9ee);color:#111;border:1px solid rgba(229,56,59,.5);box-shadow:0 12px 32px rgba(255,255,255,.12)}
+.btn.cv svg{fill:var(--red)}
+.btn.cv:hover{box-shadow:0 18px 44px rgba(255,255,255,.2);border-color:rgba(229,56,59,.85)}
+.btn.cv.sm{padding:9px 16px;font-size:13px;border-radius:11px}
+/* recommendations */
+.recq{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-bottom:24px}
+.recq:empty{display:none}
+.rec{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px 26px 22px;transition:transform .35s cubic-bezier(.22,1,.36,1),border-color .3s}
+.rec:hover{transform:translateY(-4px);border-color:rgba(229,56,59,.45)}
+.rec .qm{position:absolute;top:2px;inset-inline-end:20px;font-family:Georgia,"Times New Roman",serif;font-size:58px;line-height:1;color:rgba(229,56,59,.3)}
+.rec p{color:#d7d7db;font-size:15px;margin-bottom:20px}
+.rec .who{display:flex;align-items:center;gap:13px;border-top:1px solid var(--line);padding-top:16px}
+.rec .av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14.5px;background:linear-gradient(135deg,#e5383b,#7f1d1d);color:#fff;flex:none;letter-spacing:.5px}
+.rec .nm{font-weight:800;font-size:14.5px;line-height:1.35;display:flex;align-items:center;gap:7px}
+.rec .nm a{display:inline-flex}
+.rec .nm svg{width:15px;height:15px;fill:#0a66c2;flex:none}
+.rec .rl{color:var(--mut);font-size:13px;line-height:1.4}
+.recbox{position:relative;overflow:hidden;display:flex;gap:22px;align-items:center;flex-wrap:wrap;background:linear-gradient(160deg,rgba(164,22,26,.26),rgba(255,255,255,.04) 60%,rgba(164,22,26,.12));border:1px solid rgba(229,56,59,.3);border-radius:26px;padding:30px 32px}
+.recbox::before{content:"";position:absolute;top:-130px;inset-inline-end:-40px;width:330px;height:250px;background:radial-gradient(ellipse,rgba(229,56,59,.3),transparent 70%);filter:blur(28px);pointer-events:none}
+.recbox .ri{position:relative;width:56px;height:56px;border-radius:17px;display:grid;place-items:center;background:rgba(229,56,59,.16);border:1px solid rgba(229,56,59,.35);color:#ff5a5d;flex:none}
+.recbox .ri svg{width:26px;height:26px;fill:currentColor}
+.recbox .rt{position:relative;flex:1;min-width:230px}
+.recbox h3{font-size:19px;font-weight:800;margin-bottom:6px}
+.recbox p{color:#e9d9d9;font-size:14.5px;max-width:540px}
+.recbox .btn{position:relative;flex:none}
+@media(max-width:900px){.recq{grid-template-columns:1fr}.recbox{padding:24px 22px}.recbox .btn{width:100%;justify-content:center}}
 </style><noscript><style>.rv{opacity:1!important;transform:none!important}.boot{opacity:1!important}</style></noscript>
 </head>
 <body>
@@ -272,7 +300,7 @@ body{background:var(--bg)}
 <noscript><div style="background:#e5383b;color:#fff;text-align:center;padding:10px 16px;font-size:13px;font-weight:600">For the full experience (moving logos and music) open this page in Safari or Chrome · للتجربة الكاملة افتح الصفحة في سفاري أو كروم</div></noscript>
 <nav><div class="wrap">
   <a class="brand" href="#top"><i>HH</i><span id="brand"></span></a>
-  <div class="links"><a href="#about" id="n1"></a><a href="#exp" id="n2"></a><a href="#album" id="n2b"></a><a href="#skills" id="n3"></a><a href="#contact" id="n4"></a></div>
+  <div class="links"><a href="#about" id="n1"></a><a href="#exp" id="n2"></a><a href="#album" id="n2b"></a><a href="#skills" id="n3"></a><a href="#recs" id="n2c"></a><a href="#contact" id="n4"></a></div>
   <div class="navr">
     <button class="musn" id="mus" type="button" aria-label="Ambient music"></button>
     <span class="mhint" id="mhint">Tap for calm music · اضغط لمزيكا هادية</span>
@@ -291,6 +319,7 @@ body{background:var(--bg)}
       <div class="role boot" style="animation-delay:340ms" id="role"></div>
       <p class="tag boot" style="animation-delay:420ms" id="tag"></p>
       <div class="ctas boot" style="animation-delay:520ms">
+        <a class="btn cv" id="cv1" href="Hosny-Ahmed-Hosny-CV.pdf" download="Hosny Ahmed Hosny - CV.pdf" aria-label="Download CV"><svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg><span id="cvt1"></span></a>
         <a class="btn wa" href="https://wa.me/201092440082" target="_blank" rel="noopener"><svg viewBox="0 0 32 32"><path d="M16.04 3C9.4 3 4 8.4 4 15.03c0 2.12.55 4.19 1.6 6.01L4 28l7.1-1.86a12.03 12.03 0 0 0 4.94 1.06C22.68 27.2 28 21.8 28 15.17 28 8.5 22.68 3 16.04 3Zm0 21.9c-1.56 0-3.1-.42-4.43-1.2l-.32-.19-4.21 1.1 1.12-4.1-.21-.34a9.9 9.9 0 0 1-1.53-5.3c0-5.5 4.5-9.97 10.02-9.97 5.5 0 9.96 4.48 9.96 9.98 0 5.5-4.47 10-9.4 10Zm5.46-7.46c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.27-.47-2.42-1.5-.9-.8-1.5-1.78-1.67-2.08-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.06 2.87 1.2 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg><span id="wa1"></span></a>
         <a class="btn li" href="https://www.linkedin.com/in/hosny-ahmed-hosny/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg><span>LinkedIn</span></a>
         <a class="btn gh" href="mailto:hosnyyonis@gmail.com"><span id="em1"></span></a>
@@ -354,9 +383,21 @@ body{background:var(--bg)}
   </div>
 </div></section>
 
+<section id="recs" style="padding-top:0"><div class="wrap">
+  <div class="eyebrow rv" id="e7"></div><h2 class="rv" id="h7"></h2>
+  <p class="rv" id="recintro" style="color:var(--mut);max-width:680px;margin:-14px 0 34px"></p>
+  <div class="recq rv" id="recq"></div>
+  <div class="recbox rv">
+    <div class="ri"><svg viewBox="0 0 24 24"><path d="M6 17h3l2-4V7H5v6h3l-2 4zm8 0h3l2-4V7h-6v6h3l-2 4z"/></svg></div>
+    <div class="rt"><h3 id="rech"></h3><p id="rect"></p></div>
+    <a class="btn cv" id="recbtn" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg><span id="recbtnt"></span></a>
+  </div>
+</div></section>
+
 <section id="contact" style="padding-top:0"><div class="wrap rv"><div class="cta">
   <h2 id="ch"></h2><p id="cp"></p>
   <div class="ctas">
+    <a class="btn cv" id="cv2" href="Hosny-Ahmed-Hosny-CV.pdf" download="Hosny Ahmed Hosny - CV.pdf" aria-label="Download CV"><svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg><span id="cvt2"></span></a>
     <a class="btn wa" href="https://wa.me/201092440082" target="_blank" rel="noopener"><svg viewBox="0 0 32 32"><path d="M16.04 3C9.4 3 4 8.4 4 15.03c0 2.12.55 4.19 1.6 6.01L4 28l7.1-1.86a12.03 12.03 0 0 0 4.94 1.06C22.68 27.2 28 21.8 28 15.17 28 8.5 22.68 3 16.04 3Zm0 21.9c-1.56 0-3.1-.42-4.43-1.2l-.32-.19-4.21 1.1 1.12-4.1-.21-.34a9.9 9.9 0 0 1-1.53-5.3c0-5.5 4.5-9.97 10.02-9.97 5.5 0 9.96 4.48 9.96 9.98 0 5.5-4.47 10-9.4 10Zm5.46-7.46c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.27-.47-2.42-1.5-.9-.8-1.5-1.78-1.67-2.08-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.06 2.87 1.2 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg><span id="wa2"></span></a>
     <a class="btn li" href="https://www.linkedin.com/in/hosny-ahmed-hosny/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg><span>LinkedIn</span></a>
     <a class="btn gh" href="mailto:hosnyyonis@gmail.com"><span>hosnyyonis@gmail.com</span></a>
@@ -364,7 +405,7 @@ body{background:var(--bg)}
   <div class="ct"><span>+20 109 244 0082</span><span id="loc"></span></div>
 </div></div></section>
 
-<footer><div class="wrap" id="foot"></div><div class="vstamp">v9</div></footer>
+<footer><div class="wrap" id="foot"></div><div class="vstamp">v10</div></footer>
 <a class="fab" href="https://wa.me/201092440082" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 32 32"><path d="M16.04 3C9.4 3 4 8.4 4 15.03c0 2.12.55 4.19 1.6 6.01L4 28l7.1-1.86a12.03 12.03 0 0 0 4.94 1.06C22.68 27.2 28 21.8 28 15.17 28 8.5 22.68 3 16.04 3Zm0 21.9c-1.56 0-3.1-.42-4.43-1.2l-.32-.19-4.21 1.1 1.12-4.1-.21-.34a9.9 9.9 0 0 1-1.53-5.3c0-5.5 4.5-9.97 10.02-9.97 5.5 0 9.96 4.48 9.96 9.98 0 5.5-4.47 10-9.4 10Zm5.46-7.46c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.27-.47-2.42-1.5-.9-.8-1.5-1.78-1.67-2.08-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.06 2.87 1.2 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg></a>
 
 <script>
@@ -388,7 +429,10 @@ jobs:[
 e3:'Expertise',h3:'Core skills',e4:'Education',sk:['E-Commerce Procurement','Category Management','Vendor Negotiation','Pricing Strategy','Competitor Analysis','Promotional Campaigns','Inventory Coordination','Retail Operations','Sales Strategy','Team Leadership','Sales Training','Customer Experience','Magento','KPI Analysis','Odoo','Offers & Promotions Planning','Seasonal & Black Friday Campaigns','Competitor Price Monitoring','Microsoft Dynamics'],
 edh:'Education',e5:'Training',crh:'Training',ed:'Bachelor of Managerial Information Systems (English Section)',edml:'Major',edm:'Managerial Information Systems',edsl:'Academy',eds:'Modern Academy, Maadi',edyl:'Class',edy:'2009',edpl:'Graduation project',edp:'E-commerce website · Excellent',tr:['Sales Leadership Program, Vodafone Egypt','Customer Experience Workshop, Telecom Egypt (WE)','Retail Management Course, Mobilaty'],
 lgh:'Languages',lg:[['Arabic','Native'],['English','Fluent']],
-ch:'Let\'s talk',cp:'Hiring for procurement, category or e-commerce? Message me directly.',loc:'Cairo, Egypt',foot:'© 2026 Hosny Ahmed Hosny'},
+ch:'Let\'s talk',cp:'Hiring for procurement, category or e-commerce? Message me directly.',loc:'Cairo, Egypt',foot:'© 2026 Hosny Ahmed Hosny',nrec:'Recommendations',cvt:'Download CV',e7:'Recommendations',h7:'What colleagues say',
+ recintro:'A few lines from people I have worked with say more than any CV. If we worked together, I would value yours.',
+ rech:'Worked with me?',rect:'One short form: your name, role and company, and a few lines about the work. It takes a minute.',
+ recbtnt:'Write a recommendation'},
 ar:{brand:'حسني أحمد حسني',n:['نبذة','الخبرة','المهارات','تواصل'],nwa:'واتساب',open:'متاح لفرص جديدة · القاهرة',name:'حسني أحمد حسني',knownAs:'المعروف باسم حسني يونس',role:'مشتريات التجارة الإلكترونية وإدارة الفئات',tag:'أكتر من ١٥ سنة في التجزئة والاتصالات في مصر. بدير المشتريات والتسعير والعروض للأجهزة المنزلية والتكييفات أونلاين، وبعرف أقود فرق المبيعات لتحقيق المستهدف.',wa:'كلمني على واتساب',em:'ابعتلي إيميل',c1:'سنة خبرة',c2:'صنف في رنين',lcap:'الشركات اللي اشتغلت فيها',
 stats:[[15,'+','سنة خبرة'],[2500,'','صنف في رنين'],[30,'٪','نمو الإيراد في أول سنة بموبيلاتي'],[110,'٪','حملة مارس مقارنة بالمستهدف']],
 e1:'نبذة',h1:'عني',about:'مسؤول مشتريات تجارة إلكترونية في رنين: متابعة المخزون أونلاين، والتعاقد مع الموردين، والتسعير اليومي، وحملات العروض للأجهزة المنزلية والتكييفات. قبل كده قيادة فروع وعمليات في iPro Stores وموبيلاتي والمصرية للاتصالات وفودافون وe& وأورانج. نقاط قوتي: التفاوض مع الموردين، التسعير وتحليل المنافسين، تخطيط الحملات، قيادة الفرق والتدريب البيعي.',
@@ -406,7 +450,10 @@ jobs:[
 e3:'الخبرات',h3:'المهارات الأساسية',e4:'التعليم',sk:['مشتريات التجارة الإلكترونية','إدارة الفئات','التفاوض مع الموردين','استراتيجية التسعير','تحليل المنافسين','الحملات الترويجية','تنسيق المخزون','عمليات التجزئة','استراتيجية المبيعات','قيادة الفرق','التدريب البيعي','تجربة العملاء','Magento','تحليل مؤشرات الأداء','Odoo','تخطيط العروض والحملات الترويجية','حملات المواسم وبلاك فرايدي','متابعة أسعار المنافسين','Microsoft Dynamics'],
 edh:'التعليم',e5:'التدريب',crh:'التدريب',ed:'بكالوريوس نظم المعلومات الإدارية (شعبة إنجليزي)',edml:'التخصص',edm:'نظم المعلومات الإدارية',edsl:'الأكاديمية',eds:'أكاديمية الحديثة، المعادي',edyl:'الدفعة',edy:'2009',edpl:'مشروع التخرج',edp:'موقع تجارة إلكترونية · امتياز',tr:['برنامج قيادة المبيعات، فودافون مصر','ورشة تجربة العملاء، المصرية للاتصالات (WE)','كورس إدارة التجزئة، موبيلاتي'],
 lgh:'اللغات',lg:[['العربية','لغة أم'],['الإنجليزية','بطلاقة']],
-ch:'تعالى نتكلم',cp:'عندك فرصة في المشتريات أو إدارة الفئات أو التجارة الإلكترونية؟ كلمني مباشرة.',loc:'القاهرة، مصر',foot:'© 2026 حسني أحمد حسني'}};
+ch:'تعالى نتكلم',cp:'عندك فرصة في المشتريات أو إدارة الفئات أو التجارة الإلكترونية؟ كلمني مباشرة.',loc:'القاهرة، مصر',foot:'© 2026 حسني أحمد حسني',nrec:'التوصيات',cvt:'تحميل السيرة الذاتية',e7:'التوصيات',h7:'آراء من عملوا معي',
+ recintro:'كام سطر من اللي اشتغلت معاهم بيقولوا أكتر من أي سي في. لو اشتغلنا مع بعض، رأيك هيفرق معايا.',
+ rech:'اشتغلت معايا؟',rect:'فورم قصير: اسمك، ومسمّاك، وشركتك، وكام سطر عن الشغل. مش هياخد دقيقة.',
+ recbtnt:'اكتب توصية'}};
 
 
 const X={en:{cur:'Current role',gl:'At a glance',loc:'Location',lang:'Languages',now:'Now',hl:'Results that speak',sg:['Procurement & E-commerce','Retail & Sales','Leadership & People','Applications']},ar:{cur:'الوظيفة الحالية',gl:'نظرة سريعة',loc:'الموقع',lang:'اللغات',now:'حالياً',hl:'نتائج تتكلم عني',sg:['المشتريات والتجارة الإلكترونية','التجزئة والمبيعات','القيادة والفرق','التطبيقات']}};
@@ -432,6 +479,13 @@ ch:[
 {t:'المصرية للاتصالات (WE)',m:'2018 – 2020',p:[['we-1','فريق فرع WE','الفريق في فرع WE.',1],['we-2','يوم في الفرع','مع الفريق في الفرع.',1]]},
 {t:'موبيلاتي · مجموعة الصافي',m:'2020 – 2024',p:[['mobilaty-store','الفرع','واجهة موبيلاتي والفريق قدامها.'],['mobilaty-certificate','شهادة تقدير','باستلم شهادة تقدير في موبيلاتي.'],['mobilaty-stairs','جوه الفرع','على السلم جوه الفرع.'],['mobilaty-team','فريق موبيلاتي','سهرة مع الفريق.',1]]},
 {t:'رنين',m:'2025 – النهارده',p:[['raneen-opening','افتتاح رنين','قدام تجهيزات افتتاح رنين.'],['raneen-team','مع الفريق','لمّة الفريق في رنين.',1]]}]}};
+const RECS=[];
+function renderRecs(l){const box=$('recq');if(!box)return;
+ if(!RECS.length){box.innerHTML='';box.style.display='none';return}
+ box.style.display='';
+ box.innerHTML=RECS.map(r=>{const ini=(r.n||'').trim().split(/\s+/).slice(0,2).map(w=>w.charAt(0)).join('').toUpperCase();
+  const li=r.li?'<a href="'+r.li+'" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.4v6.34zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></a>':'';
+  return '<div class="rec"><div class="qm">&rdquo;</div><p>'+r.q+'</p><div class="who"><div class="av">'+ini+'</div><div><div class="nm">'+r.n+li+'</div><div class="rl">'+[r.t,r.c].filter(Boolean).join(' \u00b7 ')+'</div></div></div></div>'}).join('')}
 function renderAlb(l){const a=ALB[l];if(!$('albm'))return;$('e6').textContent=a.e;$('h6').textContent=a.h;$('albintro').textContent=a.intro;
  $('albm').innerHTML=a.ch.map(c=>'<div class="ch rv"><h3>'+c.t+'</h3><div class="cm"><bdi dir="ltr">'+c.m+'</bdi></div><div class="ph">'+c.p.map(p=>'<figure data-i="album/'+p[0]+'.jpg" data-c="'+p[2].replace(/"/g,'&quot;')+'"><div class="im"><img loading="lazy" src="album/'+p[0]+'.jpg" alt="'+p[1].replace(/"/g,'&quot;')+'"></div></figure>').join('')+'</div></div>').join('')}
 (function(){const b=document.getElementById('lbx');if(!b)return;const im=document.getElementById('lbi'),tx=document.getElementById('lbt');
@@ -460,6 +514,7 @@ function render(l){const t=C[l],x=X[l],ar=l==='ar';
  $('e4').textContent=t.e4;$('h4').textContent=t.edh;$('ed').textContent=t.ed;$('edlogo').src=LOGO.ma;$('edml').textContent=t.edml;$('edm').textContent=t.edm;$('edsl').textContent=t.edsl;$('eds').textContent=t.eds;$('edyl').textContent=t.edyl;$('edy').textContent=t.edy;$('edpl').textContent=t.edpl;$('edp').textContent=t.edp;$('e5').textContent=t.e5;$('h5').textContent=t.crh;$('crs').innerHTML=t.tr.map(v=>'<li>'+v+'</li>').join('');
  $('lgh').textContent=t.lgh;$('lg2').innerHTML=t.lg.map(y=>'<div class="lrow"><span>'+y[0]+'</span><b>'+y[1]+'</b></div>').join('');$('loc2').textContent=t.loc;
  $('ch').textContent=t.ch;$('cp').textContent=t.cp;$('loc').textContent=t.loc;$('foot').textContent=t.foot;
+ $('n2c').textContent=t.nrec;$('cvt1').textContent=t.cvt;$('cvt2').textContent=t.cvt;$('e7').textContent=t.e7;$('h7').textContent=t.h7;$('recintro').textContent=t.recintro;$('rech').textContent=t.rech;$('rect').textContent=t.rect;$('recbtnt').textContent=t.recbtnt;renderRecs(l);
  $('be').classList.toggle('on',!ar);$('ba').classList.toggle('on',ar);document.title=t.brand+' | '+t.role;
  document.querySelectorAll('.rv:not(.in)').forEach(e=>io.observe(e))}
 function countUp(){document.querySelectorAll('.stat .n').forEach(e=>{const v=+e.dataset.v,s=e.dataset.s,ar=document.documentElement.lang==='ar';const f=n=>{const q=ar?String(Math.round(n)):Math.round(n).toLocaleString('en-US');return (ar?arDigits(q):q)+s};if(matchMedia('(prefers-reduced-motion:reduce)').matches){e.textContent=f(v);return}let st=null;const step=ts=>{st=st||ts;const p=Math.min((ts-st)/1500,1);e.textContent=f(v*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}
